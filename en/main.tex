@@ -1,0 +1,244 @@
+\documentclass[10pt,a4paper]{article}
+
+% =========================================================
+% Page layout
+% =========================================================
+\usepackage[
+  a4paper,
+  top=0.90cm,
+  bottom=0.85cm,
+  left=1.00cm,
+  right=1.00cm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[absolute,overlay]{textpos}
+
+% =========================================================
+% Colors
+% =========================================================
+\definecolor{heading}{HTML}{2E2E2E}
+\definecolor{textgray}{HTML}{444444}
+\definecolor{linegray}{HTML}{777777}
+
+% =========================================================
+% General typography
+% =========================================================
+\hyphenpenalty=9000
+\exhyphenpenalty=9000
+\setlength{\emergencystretch}{2em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\renewcommand{\baselinestretch}{1.02}
+
+\pagenumbering{gobble}
+
+% Force LaTeX to distribute vertical space across the full page
+\flushbottom
+
+% =========================================================
+% Section formatting
+% =========================================================
+\titleformat{\section}
+  {\large\bfseries\color{heading}\scshape}
+  {}
+  {0pt}
+  {}
+  [\vspace{0.16em}\titlerule]
+
+\titlespacing*{\section}
+  {0pt}
+  {0.58em plus 0.18fill}
+  {0.38em}
+
+% =========================================================
+% Header
+% =========================================================
+\newcommand{\resumeName}[1]{%
+  {\fontsize{31}{33}\selectfont
+   \bfseries
+   \color{heading}
+   #1}
+}
+
+\newcommand{\contactLine}[1]{%
+  {\small\color{textgray}#1}
+}
+
+\newcommand{\leftCol}[1]{%
+  \RaggedRight
+  \small
+  \color{textgray}
+  #1
+}
+
+\newcommand{\role}[1]{%
+  \textbf{\color{heading}#1}
+}
+
+% =========================================================
+% Spacing
+% =========================================================
+
+% Space between individual research / work entries
+% The "plus ... fill" portion allows LaTeX to distribute
+% remaining page height evenly.
+\newcommand{\entryGap}{%
+  \vspace{0.68em plus 0.28fill}
+}
+
+% Extra spacing between major sections
+\newcommand{\sectionGap}{%
+  \vspace{0.28em plus 0.32fill}
+}
+
+% =========================================================
+% Bullet list
+% =========================================================
+\newenvironment{resumeItemize}{
+  \begin{itemize}[
+    leftmargin=1.18em,
+    itemsep=0.10em,
+    topsep=0.12em,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}{
+  \end{itemize}
+}
+
+% =========================================================
+% Research / Internship Entry
+% =========================================================
+\newcommand{\resumeEntry}[4]{%
+\noindent
+\begin{minipage}[t]{0.225\linewidth}
+\vspace{0pt}
+\leftCol{#1}
+\end{minipage}%
+\hspace{0.040\linewidth}%
+\begin{minipage}[t]{0.735\linewidth}
+\vspace{0pt}
+
+\role{#2}\par
+
+\if\relax\detokenize{#3}\relax
+\else
+  \vspace{0.14em}
+  #3\par
+\fi
+
+\vspace{0.22em}
+#4
+
+\end{minipage}
+\par
+\entryGap
+}
+
+% =========================================================
+% Education Entry
+% =========================================================
+\newcommand{\educationEntry}[4]{%
+\noindent
+\begin{minipage}[t]{0.225\linewidth}
+\vspace{0pt}
+\leftCol{#1}
+\end{minipage}%
+\hspace{0.040\linewidth}%
+\begin{minipage}[t]{0.735\linewidth}
+\vspace{0pt}
+
+\role{#2}\par
+
+\if\relax\detokenize{#3}\relax
+\else
+  \vspace{0.14em}
+  #3\par
+\fi
+
+\vspace{0.18em}
+#4
+
+\end{minipage}
+\par
+}
+
+% =========================================================
+% Document
+% =========================================================
+\begin{document}
+
+% Main body font
+\fontsize{9.85}{11.20}\selectfont
+
+% =========================================================
+% Profile photo
+% =========================================================
+% Overlay photo, so it does not consume document height.
+\begin{textblock*}{2.50cm}(17.35cm,0.58cm)
+  \includegraphics[width=2.15cm]{profile_photo.jpg}
+\end{textblock*}
+
+% =========================================================
+% Header
+% =========================================================
+\resumeName{Sun Hejia}
+
+\vspace{0.48em}
+
+\contactLine{
++852-55351687
+\,$\cdot$\,
+\href{mailto:sunhejia2004@gmail.com}
+{sunhejia2004@gmail.com}
+}
+
+\vspace{0.68em plus 0.20fill}
+
+% =========================================================
+% Research Experience
+% =========================================================
+\section{RESEARCH EXPERIENCE}
+\input{sections/experience}
+
+\sectionGap
+
+% =========================================================
+% Internship Experience
+% =========================================================
+\section{INTERNSHIP EXPERIENCE}
+\input{sections/work_experience}
+
+\sectionGap
+
+% =========================================================
+% Education
+% =========================================================
+\section{EDUCATION AND HONORS}
+\input{sections/education}
+
+\sectionGap
+
+% =========================================================
+% Self Evaluation
+% =========================================================
+\section{SELF EVALUATION}
+
+\fontsize{9.65}{10.95}\selectfont
+\input{sections/skills_language}
+
+\end{document}
