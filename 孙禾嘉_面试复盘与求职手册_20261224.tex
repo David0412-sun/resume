@@ -3,8 +3,8 @@
 \documentclass[11pt]{article}
 \usepackage{fontspec,xeCJK,geometry,xcolor,amsmath,hyperref}
 \geometry{a4paper,top=19mm,bottom=21mm,left=21mm,right=21mm}
-\IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont{Microsoft YaHei}}{\setCJKmainfont{FandolHei-Regular.otf}[AutoFakeBold=2]}
-\IfFontExistsTF{Calibri}{\setmainfont{Calibri}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont{Microsoft YaHei}}{\IfFontExistsTF{Hiragino Sans GB}{\setCJKmainfont{Hiragino Sans GB}}{\setCJKmainfont{FandolHei-Regular.otf}[AutoFakeBold=2]}}
+\IfFontExistsTF{Calibri}{\setmainfont{Calibri}}{\IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{Latin Modern Roman}}}
 \definecolor{ink}{HTML}{162F42}
 \definecolor{teal}{HTML}{00695F}
 \definecolor{fog}{HTML}{EAF4F2}
@@ -49,6 +49,12 @@
 \Block{一分钟自我介绍}{面试官您好，我是孙禾嘉，机械工程本科，目前在香港中文大学学习机器人相关方向。我主要做过运动机构和紧凑型传感器集成。毕设里我负责八阵元可展环和旋转滑块机构，把驱动盘 0 到 45 度的旋转转成 80 毫米的设计径向行程，还参与样机装配与校准。在 FingerViP 中，我参与指尖相机的结构支持和硬件调试，关注小空间内的定位、排线保护和运动干涉。我希望把这些经验用在精密机械设计和验证上，特别是细小部件如何被稳定装配、受力和检测。}
 \More{开场可以确认团队更偏精密装备、植入体结构还是生产工装。偏装备讲驱动与回差，偏结构讲封装、界面与可靠性。}
 \Block{个人机会与能力边界}{最强切入点是可展环驱动机构与指尖相机小型化集成。可争取样机开发、精密夹具、测试台架和机电模块岗位。尚无可证明的植入器械材料验证与长期封装履历。面试时讲通用力学和设计验证，不用指尖排线结果替代医疗产品证据。}
+\Block{面试后反问清单（任选 2–3 题）}{%
+\textbf{Q1 岗位归属与职责：}目前更偏手术机器人/精密装备、植入体与系统结构，还是装配测试工装？对样机、图纸和验证报告分别承担什么责任？\par
+\textbf{Q2 工程与台架痛点：}机械侧目前最难复现的末端指标是什么（系统偏差、重复性波动还是长期漂移），台架上通常如何拆解误差来源？\par
+\textbf{Q3 跨组协作与合规：}机械侧如何与电极、硬件、算法及质量/注册协作？在设计评审、变更和医疗验证文档上最看重哪些输出？\par
+\textbf{Q4 上手与准备：}新人前 3–6 个月最先接手什么交付物？若有机会加入，建议提前重点补强哪项工程能力或医疗器械规范？}
+{\small\color{rust}提问策略\quad 技术面优先问 Q1–Q3，主管面侧重 Q3–Q4；避开面试中已解答的问题，顺着对方回复追问半句，技术面不主动问薪资。}\par
 \JobRef{https://www.stairmed.com/jietijianjie.html}{公司简介入口}\quad 资料：候选人版 20260708，第 2、3、5 页。
 \CompanyPage{05 / 阶梯医疗 · 白板演练}{先说边界条件，再写公式}{画出驱动、支撑、负载、测量点四个位置。区分电机端指令、机构实际输出与传感器读数。}
 \Block{为什么电极这么薄会柔软？和 FPC 有何联系？}{把它先理想化为同材同宽矩形薄梁，抗弯刚度为 EI，I＝bt$^3$/12。厚度从 3 减到 2 微米，抗弯刚度变为 8/27，约剩 30\%。同一弯曲半径下，距中性层 y 处的应变约为 y/R。这个关系帮助我理解为什么转角、固定端和刚柔交界需要特别检查。}
